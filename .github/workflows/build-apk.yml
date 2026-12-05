@@ -1,0 +1,72 @@
+# Builds the signed Android app on GitHub's servers.
+#
+# Run it from the repository's Actions tab: "Build app (APK)" > Run workflow.
+# The APK is attached to a pre-release named "App <version>" on the Releases
+# page. Pre-releases are never offered to tablets as updates; to ship an app
+# update, run tools/release.mjs --apk on your own computer (it signs the update).
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   ANDROID_KEYSTORE_BASE64    the release keystore file, base64-encoded
+#   ANDROID_KEYSTORE_PASSWORD  its password (key alias must be "kids")
+name: Build app (APK)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check web content
+        run: node tools/validate.mjs
+
+      - name: Unpack signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Add the ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD secrets first (see docs/SETUP.md)."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/release.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=kids"
+            echo "keyPassword=$KEYSTORE_PASSWORD"
+          } > android/keystore.properties
+
+      - name: Build
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Publish as a pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          NAME=$(grep '^VERSION_NAME=' android/version.properties | cut -d= -f2 | tr -d '\r ')
+          CODE=$(grep '^VERSION_CODE=' android/version.properties | cut -d= -f2 | tr -d '\r ')
+          APK="preschool-launcher-$NAME.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$APK"
+          TAG="app-$NAME-build$GITHUB_RUN_NUMBER"
+          gh release create "$TAG" "$APK" --prerelease --target "$GITHUB_SHA" \
+            --title "App $NAME (code $CODE, build $GITHUB_RUN_NUMBER)" \
+            --notes "Signed app built from ${GITHUB_SHA::7}. Install once with adb (see docs/SETUP.md). Not an over-the-air update."
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks" android/keystore.properties

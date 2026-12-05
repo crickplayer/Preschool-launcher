@@ -9,7 +9,7 @@ export const DIST = join(ROOT, 'dist');
 export const KEYS = join(ROOT, 'keys');
 
 /** Repository that hosts releases (GitHub Releases). Change if the repo moves. */
-export const REPO = process.env.RELEASE_REPO || 'crickplayer/preschool-launcher';
+export const REPO = process.env.RELEASE_REPO || 'crickplayer/Preschool-launcher';
 
 export function sha256(buf) { return createHash('sha256').update(buf).digest('hex'); }
 
