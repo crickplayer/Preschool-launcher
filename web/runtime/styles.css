@@ -1,0 +1,148 @@
+/* Kids Learning Launcher: shared styles.
+   Designed for a landscape tablet (about 1280 x 800 CSS px). Sizes use vmin so
+   touch targets stay large on any screen. Controls sit on the left for a
+   right-handed child (see body.left-handed to flip). */
+
+@font-face { font-family: "Andika"; src: url("../assets/fonts/Andika-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Andika"; src: url("../assets/fonts/Andika-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+
+:root {
+  --bg: #fff8ec;
+  --ink: #2b2a33;
+  --soft: #6b6878;
+  --read: #ff8a5b;
+  --write: #4cb3ff;
+  --math: #5cc97b;
+  --think: #b07cff;
+  --build: #ffc63d;
+  --create: #ff6fae;
+  --good: #36b37e;
+  --panel: #ffffff;
+  --radius: 3vmin;
+  --tap: 14vmin;          /* minimum touch target */
+  /* Andika (SIL OFL) is designed for early readers: single-story a, clear I and l. */
+  --font: "Andika", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font);
+  user-select: none; -webkit-user-select: none;
+  touch-action: none; overscroll-behavior: none;
+}
+#app { position: fixed; inset: 0; }
+
+button {
+  font: inherit; color: inherit; border: 0; cursor: pointer;
+  background: var(--panel); border-radius: var(--radius);
+  min-width: var(--tap); min-height: var(--tap);
+  box-shadow: 0 0.8vmin 0 rgba(0,0,0,0.12);
+  transition: transform 0.08s ease;
+}
+button:active { transform: scale(0.94) translateY(0.4vmin); box-shadow: 0 0.3vmin 0 rgba(0,0,0,0.12); }
+
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+/* Side rail: home button and tools, on the left for right-handed children. */
+.rail {
+  position: absolute; left: 2vmin; top: 2vmin; bottom: 2vmin;
+  display: flex; flex-direction: column; gap: 2vmin; z-index: 5;
+}
+body.left-handed .rail { left: auto; right: 2vmin; }
+.rail button { width: var(--tap); height: var(--tap); font-size: 7vmin; display: grid; place-items: center; }
+.stage { position: absolute; inset: 0 0 0 calc(var(--tap) + 4vmin); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin; }
+body.left-handed .stage { inset: 0 calc(var(--tap) + 4vmin) 0 0; }
+
+/* Home */
+.home { align-items: center; justify-content: center; }
+.home .mascot-wrap { position: absolute; left: 3vmin; bottom: 2vmin; width: 26vmin; }
+.doors { display: grid; grid-template-columns: repeat(3, 26vmin); column-gap: 5vmin; row-gap: 10vmin; margin: -4vmin 0 0 18vmin; }
+.door {
+  width: 26vmin; height: 26vmin; border-radius: 50%;
+  display: grid; place-items: center; font-size: 13vmin; position: relative;
+}
+.door .label { position: absolute; bottom: -5.5vmin; font-size: 3.4vmin; color: var(--soft); font-weight: 700; }
+.door.suggested { animation: glow 1.6s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 2vmin rgba(255, 214, 0, 0.55), 0 0.8vmin 0 rgba(0,0,0,0.12); } }
+.parent-corner {
+  position: absolute; right: 1vmin; top: 1vmin; width: 9vmin; height: 9vmin; min-width: 0; min-height: 0;
+  font-size: 4vmin; opacity: 0.35; box-shadow: none; background: transparent;
+}
+.hold-ring { position: absolute; inset: 0; border-radius: 50%; border: 0.8vmin solid var(--ink); opacity: 0; }
+
+/* Mascot */
+.mascot { width: 100%; height: auto; display: block; }
+.mascot .pupil { transition: transform 0.2s; }
+.mascot.talk .beak-low { animation: talk 0.22s ease-in-out infinite alternate; transform-origin: 50% 0; transform-box: fill-box; }
+@keyframes talk { to { transform: scaleY(1.8); } }
+.mascot.hop { animation: hop 0.5s ease 2; }
+@keyframes hop { 40% { transform: translateY(-3vmin) rotate(-4deg); } }
+.bubble {
+  position: absolute; left: 28vmin; bottom: 18vmin; max-width: 50vmin;
+  background: white; border-radius: 3vmin; padding: 2vmin 3vmin; font-size: 3.2vmin;
+  box-shadow: 0 0.6vmin 0 rgba(0,0,0,0.1); opacity: 0; transition: opacity 0.2s; pointer-events: none;
+}
+.bubble.show { opacity: 1; }
+
+/* Generic activity pieces */
+.prompt-row { display: flex; gap: 3vmin; align-items: center; justify-content: center; flex-wrap: wrap; }
+.choice { min-width: 22vmin; height: 22vmin; font-size: 13vmin; display: grid; place-items: center; padding: 0 2vmin; }
+.choice.big-num { font-size: 12vmin; font-weight: 800; }
+.choice.wrong { animation: wobble 0.4s; opacity: 0.45; }
+.choice.right { background: #d9f7e3; }
+@keyframes wobble { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.tile {
+  width: 18vmin; height: 22vmin; font-size: 15vmin; font-weight: 800; display: grid; place-items: center;
+  background: white; border-radius: 3vmin; box-shadow: 0 0.8vmin 0 rgba(0,0,0,0.12);
+}
+.tile.lit { background: #ffe9a8; transform: translateY(-1.5vmin); transition: all 0.15s; }
+.speak-btn { font-size: 8vmin; width: 18vmin; height: 18vmin; border-radius: 50%; }
+
+.progress-dots { position: absolute; top: 2.5vmin; left: 50%; transform: translateX(-50%); display: flex; gap: 1.6vmin; }
+.progress-dots i { width: 3vmin; height: 3vmin; border-radius: 50%; background: rgba(0,0,0,0.12); }
+.progress-dots i.on { background: var(--good); }
+
+/* Celebration */
+.celebrate { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+.celebrate span { position: absolute; font-size: 7vmin; animation: fall 1.6s ease-in forwards; }
+@keyframes fall { from { transform: translateY(-10vmin) rotate(0); } to { transform: translateY(110vh) rotate(360deg); } }
+
+/* Parent area: adult UI, plain and readable */
+.parent { background: #f4f5f7; font-family: system-ui, sans-serif; overflow: auto; touch-action: pan-y; user-select: text; }
+.parent .wrap { max-width: 900px; margin: 0 auto; padding: 24px; font-size: 17px; }
+.parent h1 { font-size: 26px; margin: 8px 0 16px; }
+.parent h2 { font-size: 19px; margin: 24px 0 8px; }
+.parent .card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.parent button { min-width: 0; min-height: 44px; padding: 8px 16px; border-radius: 10px; font-size: 16px; box-shadow: none; border: 1px solid #ccd; }
+.parent button.primary { background: #2b6cff; color: white; border-color: #2b6cff; }
+.parent table { width: 100%; border-collapse: collapse; }
+.parent td, .parent th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; }
+.parent input, .parent select { font-size: 17px; padding: 8px; border-radius: 8px; border: 1px solid #ccd; }
+.parent .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.meter { height: 10px; background: #e6e8ee; border-radius: 5px; overflow: hidden; width: 160px; display: inline-block; vertical-align: middle; }
+.meter > i { display: block; height: 100%; background: #36b37e; }
+
+.pin-pad { display: grid; grid-template-columns: repeat(3, 84px); gap: 12px; justify-content: center; margin-top: 16px; }
+.pin-pad button { height: 84px; font-size: 30px; }
+.pin-dots { display: flex; gap: 14px; justify-content: center; margin: 16px; }
+.pin-dots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #556; }
+.pin-dots i.on { background: #556; }
+
+@media print {
+  .no-print { display: none !important; }
+  html, body, #app, .screen, .parent { position: static !important; overflow: visible !important; background: white !important; }
+  .parent .wrap { padding: 0; max-width: none; }
+}
+
+/* Sleep / wind-down */
+.sleep { background: #1f2340; color: #f4f1ff; align-items: center; justify-content: center; gap: 3vmin; }
+.sleep .moon { font-size: 22vmin; }
+.sleep p { font-size: 4vmin; opacity: 0.8; }
+
+/* Canvas activities */
+canvas.board { background: white; border-radius: 3vmin; box-shadow: 0 0.8vmin 0 rgba(0,0,0,0.1); touch-action: none; }
+.palette { display: grid; grid-template-columns: repeat(2, 9vmin); gap: 1.4vmin; }
+.swatch { width: 9vmin; height: 9vmin; min-width: 0; min-height: 0; border-radius: 50%; }
+.swatch.on { outline: 0.8vmin solid var(--ink); }

@@ -1,0 +1,36 @@
+{
+  "_note": "Phonics order follows a systematic synthetic phonics sequence (s a t p i n first). Every word in a level uses only letters taught so far. Pictures are emoji placeholders until illustrations are drawn.",
+  "levels": [
+    { "name": "s a t p i n", "newLetters": ["s", "a", "t", "p", "i", "n"],
+      "words": [["pin", "📌"], ["tin", "🥫"], ["pan", "🍳"], ["nap", "😴"], ["tap", "🚰"], ["ant", "🐜"], ["sit", "🪑"], ["pit", "🕳️"]] },
+    { "name": "adds m d", "newLetters": ["m", "d"],
+      "words": [["map", "🗺️"], ["man", "👨"], ["mad", "😠"], ["dad", "👨‍👧"], ["dim", "🔅"], ["mat", "🧘"]] },
+    { "name": "adds g o", "newLetters": ["g", "o"],
+      "words": [["dog", "🐶"], ["pot", "🍲"], ["pod", "🫛"], ["mop", "🧹"], ["dot", "⚫"], ["pig", "🐷"], ["top", "🔝"]] },
+    { "name": "adds c k", "newLetters": ["c", "k"],
+      "words": [["cat", "🐱"], ["cap", "🧢"], ["cot", "🛏️"], ["kid", "🧒"], ["cop", "👮"], ["can", "🥫"]] },
+    { "name": "adds e u r", "newLetters": ["e", "u", "r"],
+      "words": [["sun", "☀️"], ["run", "🏃"], ["nut", "🥜"], ["cup", "☕"], ["rat", "🐀"], ["ten", "🔟"], ["pen", "🖊️"], ["net", "🥅"], ["red", "🟥"]] },
+    { "name": "adds h b f l", "newLetters": ["h", "b", "f", "l"],
+      "words": [["hat", "🎩"], ["bed", "🛏️"], ["bus", "🚌"], ["fan", "🪭"], ["leg", "🦵"], ["lip", "👄"], ["hen", "🐔"], ["bat", "🦇"], ["bug", "🐛"], ["hug", "🤗"], ["fig", "🍈"]] },
+    { "name": "tricky words in sentences", "newLetters": [],
+      "tricky": ["the", "is", "I", "to", "go", "no"],
+      "sentences": [
+        ["a big red bus", "🚌"],
+        ["the cat is on the bed", "🐱🛏️"],
+        ["the sun is hot", "☀️🥵"],
+        ["a dog in a hat", "🐶🎩"],
+        ["I can run", "🏃"],
+        ["a hen and ten eggs", "🐔🥚"],
+        ["a bug on a log", "🐛🪵"],
+        ["go to bed", "😴🛏️"]
+      ] }
+  ],
+  "caseLevels": [
+    ["s", "a", "t", "p", "i", "n"],
+    ["m", "d", "g", "o", "c", "k"],
+    ["e", "u", "r", "h", "b", "f", "l"],
+    ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"]
+  ],
+  "lookAlikes": { "b": ["d", "p"], "d": ["b", "q"], "p": ["q", "b"], "q": ["p", "g"], "n": ["m", "h"], "a": ["o", "e"], "g": ["q", "y"], "e": ["c", "a"], "r": ["n", "f"] }
+}

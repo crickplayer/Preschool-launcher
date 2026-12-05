@@ -1,0 +1,21 @@
+{
+  "_note": "Grid build board, no physics. Pieces: sq (1x1), bar2 (2x1), bar3 (3x1), tri (1x1 right triangle). A piece is [type, x, y, rot]. Bars: rot 0 = across, 1 = up and down. Triangle rot = corner with the right angle: 0 bottom-left, 1 bottom-right, 2 top-right, 3 top-left. Stickers [emoji, x, y] are added when the model is finished.",
+  "board": { "cols": 8, "rows": 6 },
+  "tray": ["sq", "bar2", "bar3", "tri"],
+  "levels": [
+    { "name": "Copy with outline (small)", "mode": "outline", "models": ["tower", "house", "boat", "car"] },
+    { "name": "Copy with outline (bigger)", "mode": "outline", "models": ["bighouse", "rocket", "truck", "castle"] },
+    { "name": "Fill the shape", "mode": "fill", "models": ["house", "boat", "car", "bighouse", "rocket", "truck"] },
+    { "name": "Copy from a picture", "mode": "picture", "models": ["tower", "house", "boat", "car", "bighouse", "rocket", "truck", "castle"] }
+  ],
+  "models": {
+    "tower":    { "say": "a tower", "finish": "bounce", "pieces": [["sq", 0, 0, 0], ["sq", 0, 1, 0], ["sq", 0, 2, 0]], "stickers": [["🚩", 0.5, -0.4]] },
+    "house":    { "say": "a house", "finish": "bounce", "pieces": [["tri", 0, 0, 1], ["tri", 1, 0, 0], ["sq", 0, 1, 0], ["sq", 1, 1, 0]], "stickers": [["🚪", 0.5, 1.5], ["🪟", 1.5, 1.4]] },
+    "boat":     { "say": "a boat", "finish": "float", "pieces": [["tri", 1, 0, 0], ["bar3", 0, 1, 0]], "stickers": [["🌊", 0.2, 2.2], ["🌊", 2.4, 2.2]] },
+    "car":      { "say": "a car", "finish": "drive", "pieces": [["sq", 1, 0, 0], ["bar3", 0, 1, 0]], "stickers": [["⚫", 0.5, 2.1], ["⚫", 2.5, 2.1], ["🪟", 1.5, 0.5]] },
+    "bighouse": { "say": "a big house", "finish": "bounce", "pieces": [["tri", 0, 0, 1], ["sq", 1, 0, 0], ["tri", 2, 0, 0], ["bar3", 0, 1, 0], ["bar3", 0, 2, 0]], "stickers": [["🚪", 1.5, 2.5], ["🪟", 0.5, 1.5], ["🪟", 2.5, 1.5]] },
+    "rocket":   { "say": "a rocket", "finish": "fly", "pieces": [["tri", 1, 0, 1], ["tri", 2, 0, 0], ["bar3", 1, 1, 1], ["bar3", 2, 1, 1], ["tri", 0, 3, 1], ["tri", 3, 3, 0]], "stickers": [["🪟", 2, 1.6], ["🔥", 2, 4.4]] },
+    "truck":    { "say": "a truck", "finish": "drive", "pieces": [["bar3", 0, 1, 0], ["sq", 3, 1, 0], ["sq", 3, 0, 0], ["bar2", 0, 0, 0]], "stickers": [["⚫", 0.6, 2.1], ["⚫", 3.4, 2.1], ["🪟", 3.5, 0.5]] },
+    "castle":   { "say": "a castle", "finish": "bounce", "pieces": [["sq", 0, 0, 0], ["sq", 2, 0, 0], ["sq", 4, 0, 0], ["bar3", 0, 1, 0], ["bar2", 3, 1, 0], ["bar3", 0, 2, 0], ["bar2", 3, 2, 0]], "stickers": [["🚪", 2.5, 2.5], ["🚩", 0.5, -0.4], ["🚩", 4.5, -0.4]] }
+  }
+}

@@ -1,0 +1,18 @@
+# Signing keys: never commit. Back them up somewhere safe and offline.
+keys/
+*.jks
+*.keystore
+android/keystore.properties
+
+# Build output
+dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
+node_modules/
+.DS_Store
+android/.kotlin/

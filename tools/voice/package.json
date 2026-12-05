@@ -1,0 +1,7 @@
+{
+  "name": "voice-tools",
+  "private": true,
+  "type": "module",
+  "description": "Offline voice generation for the content pack. Not part of the app.",
+  "dependencies": {}
+}

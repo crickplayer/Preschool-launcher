@@ -1,0 +1,13 @@
+{
+  "_note": "Number sense first: objects, then pictures, then numerals. Levels match runtime/skills.js.",
+  "items": ["🍎", "🐟", "⭐", "🐞", "🚗", "🧸", "🍓", "🐤", "🌼", "⚽"],
+  "levels": [
+    { "type": "count", "min": 3, "max": 10 },
+    { "type": "subitize", "min": 1, "max": 5, "flashMs": 1600 },
+    { "type": "tenframe", "min": 3, "max": 10, "flashMs": 2000 },
+    { "type": "compare", "min": 1, "max": 8 },
+    { "type": "bond", "whole": 5 },
+    { "type": "bond", "whole": 10 },
+    { "type": "add", "max": 7 }
+  ]
+}

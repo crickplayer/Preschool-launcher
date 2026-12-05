@@ -1,0 +1,13 @@
+{
+  "_note": "Levels match runtime/skills.js think.patterns. Shapes are drawn in code; colors are names Pip can say.",
+  "colors": { "red": "#ff5a5f", "blue": "#3d8bfd", "yellow": "#ffc63d", "green": "#36b37e" },
+  "shapes": ["circle", "square", "triangle", "star"],
+  "emojiSets": [["🍎", "🍌"], ["🐶", "🐱"], ["☀️", "🌙"], ["🚗", "🚌"], ["🌸", "🍃"]],
+  "levels": [
+    { "type": "pattern", "units": ["AB"] },
+    { "type": "pattern", "units": ["AAB", "ABB"] },
+    { "type": "pattern", "units": ["ABC"] },
+    { "type": "sort", "rules": ["color"] },
+    { "type": "sort", "rules": ["color", "shape"], "switchAfter": 3 }
+  ]
+}

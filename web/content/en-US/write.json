@@ -1,0 +1,46 @@
+{
+  "levels": [
+    { "name": "Square and triangle", "items": ["square", "triangle"] },
+    { "name": "L I T", "items": ["L", "I", "T"] },
+    { "name": "E F H", "items": ["E", "F", "H"] },
+    { "name": "D P B", "items": ["D", "P", "B"] },
+    { "name": "Child's name", "items": "name" },
+    { "name": "Lowercase c a o d", "items": ["c", "a", "o", "d"] }
+  ],
+  "glyphs": {
+    "square":   { "say": "a square", "cue": "Line down, across, up, and across to close it.", "strokes": [[[20, 15], [20, 85], [80, 85], [80, 15], [20, 15]]] },
+    "triangle": { "say": "a triangle", "cue": "Slide down, go across, and slide back up to the top.", "strokes": [[[50, 12], [18, 86], [82, 86], [50, 12]]] },
+
+    "A": { "say": "big A", "cue": "Slide down, slide down, then a line across.", "strokes": [[[50, 10], [20, 90]], [[50, 10], [80, 90]], [[32, 62], [68, 62]]] },
+    "B": { "say": "big B", "cue": "Line down. Jump to the top, little curve, little curve.", "strokes": [[[25, 10], [25, 90]], [[25, 10], [55, 10], { "arc": [55, 30, 20, -90, 90] }, [25, 50], [58, 50], { "arc": [58, 70, 20, -90, 90] }, [25, 90]]] },
+    "C": { "say": "big C", "cue": "Start at the top and curve around like a big C.", "strokes": [[{ "arc": [55, 50, 40, -45, -315] }]] },
+    "D": { "say": "big D", "cue": "Line down. Jump to the top, big curve.", "strokes": [[[25, 10], [25, 90]], [[25, 10], [45, 10], { "arc": [45, 50, 40, -90, 90] }, [25, 90]]] },
+    "E": { "say": "big E", "cue": "Line down. Across the top, across the middle, across the bottom.", "strokes": [[[25, 10], [25, 90]], [[25, 10], [75, 10]], [[25, 50], [65, 50]], [[25, 90], [75, 90]]] },
+    "F": { "say": "big F", "cue": "Line down. Across the top, across the middle.", "strokes": [[[25, 10], [25, 90]], [[25, 10], [75, 10]], [[25, 50], [65, 50]]] },
+    "G": { "say": "big G", "cue": "Curve around like a C, then a line in.", "strokes": [[{ "arc": [52, 50, 40, -45, -360] }, [62, 50]]] },
+    "H": { "say": "big H", "cue": "Line down, line down, and a line across.", "strokes": [[[25, 10], [25, 90]], [[75, 10], [75, 90]], [[25, 50], [75, 50]]] },
+    "I": { "say": "big I", "cue": "Line down. Across the top, across the bottom.", "strokes": [[[50, 10], [50, 90]], [[30, 10], [70, 10]], [[30, 90], [70, 90]]] },
+    "J": { "say": "big J", "cue": "Line down and curve. Then across the top.", "strokes": [[[65, 10], [65, 70], { "arc": [45, 70, 20, 0, 180] }], [[45, 10], [85, 10]]] },
+    "K": { "say": "big K", "cue": "Line down. Slide in, slide out.", "strokes": [[[25, 10], [25, 90]], [[75, 10], [25, 55]], [[42, 42], [75, 90]]] },
+    "L": { "say": "big L", "cue": "Big line down, then across.", "strokes": [[[25, 10], [25, 90], [75, 90]]] },
+    "M": { "say": "big M", "cue": "Line down. Jump to the top, slide down, slide up, line down.", "strokes": [[[20, 10], [20, 90]], [[20, 10], [50, 60], [80, 10], [80, 90]]] },
+    "N": { "say": "big N", "cue": "Line down. Jump to the top, slide down, line up.", "strokes": [[[25, 10], [25, 90]], [[25, 10], [75, 90], [75, 10]]] },
+    "O": { "say": "big O", "cue": "Start at the top and go all the way around.", "strokes": [[{ "arc": [50, 50, 40, -90, -450] }]] },
+    "P": { "say": "big P", "cue": "Line down. Jump to the top, little curve.", "strokes": [[[25, 10], [25, 90]], [[25, 10], [55, 10], { "arc": [55, 30, 20, -90, 90] }, [25, 50]]] },
+    "Q": { "say": "big Q", "cue": "Go all the way around, then a little line.", "strokes": [[{ "arc": [50, 50, 40, -90, -450] }], [[58, 68], [82, 92]]] },
+    "R": { "say": "big R", "cue": "Line down. Little curve, then slide out.", "strokes": [[[25, 10], [25, 90]], [[25, 10], [55, 10], { "arc": [55, 30, 20, -90, 90] }, [25, 50]], [[45, 50], [75, 90]]] },
+    "S": { "say": "big S", "cue": "Curve back, then curve the other way.", "strokes": [[{ "arc": [50, 30, 20, -20, -270] }, { "arc": [50, 70, 20, -90, 160] }]] },
+    "T": { "say": "big T", "cue": "Across the top, then a big line down.", "strokes": [[[20, 10], [80, 10]], [[50, 10], [50, 90]]] },
+    "U": { "say": "big U", "cue": "Down, curve around, and up.", "strokes": [[[25, 10], [25, 65], { "arc": [50, 65, 25, 180, 0] }, [75, 10]]] },
+    "V": { "say": "big V", "cue": "Slide down, slide up.", "strokes": [[[20, 10], [50, 90], [80, 10]]] },
+    "W": { "say": "big W", "cue": "Down, up, down, up.", "strokes": [[[15, 10], [32, 90], [50, 30], [68, 90], [85, 10]]] },
+    "X": { "say": "big X", "cue": "Slide down, then slide down the other way.", "strokes": [[[20, 10], [80, 90]], [[80, 10], [20, 90]]] },
+    "Y": { "say": "big Y", "cue": "Slide to the middle, then slide down and keep going.", "strokes": [[[20, 10], [50, 50]], [[80, 10], [50, 50], [50, 90]]] },
+    "Z": { "say": "big Z", "cue": "Across, slide down, across.", "strokes": [[[20, 10], [80, 10], [20, 90], [80, 90]]] },
+
+    "c": { "say": "little c", "cue": "Magic c: start at the top and curve around.", "strokes": [[{ "arc": [55, 65, 25, -45, -315] }]] },
+    "a": { "say": "little a", "cue": "Magic c, up, and down.", "strokes": [[{ "arc": [50, 65, 25, -20, -340] }], [[75, 40], [75, 90]]] },
+    "o": { "say": "little o", "cue": "Magic c, and close it up.", "strokes": [[{ "arc": [50, 65, 25, -90, -450] }]] },
+    "d": { "say": "little d", "cue": "Magic c, then a tall line up and down.", "strokes": [[{ "arc": [50, 65, 25, -20, -340] }], [[75, 10], [75, 90]]] }
+  }
+}
