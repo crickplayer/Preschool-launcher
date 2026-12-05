@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { WEB, DIST, listFiles, readJson, sha256 } from './lib/common.mjs';
 import { makeZip } from './lib/zip.mjs';
 
@@ -26,7 +27,7 @@ export function buildPack() {
   return { file, version: meta.version, minShell: meta.minShell, sha256: sha256(zip), size: zip.length };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const p = buildPack();
   console.log(`Built dist/${p.file} (${(p.size / 1024).toFixed(0)} KB, sha256 ${p.sha256.slice(0, 12)}...)`);
 }
